@@ -1,0 +1,49 @@
+# Files that do not belong in this public lab repo.
+# Sanitized configs belong in configs-sanitized/ under names that
+# do not match the backup patterns below.
+
+# Private keys and bundles that carry key material
+*.key
+*.pem
+*.pfx
+*.p12
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Firewall backups. OPNsense auto-backups look like config-<host>-<date>.xml
+# and include password hashes, certificates, and shared secrets.
+config-*.xml
+config.xml
+*.xml.bak
+*.conf.bak
+
+# Password databases
+*.kdbx
+
+# Installer images and virtual disks
+*.iso
+*.qcow2
+*.qcow2.*
+*.vmdk
+*.vma
+*.vma.*
+*.img
+*.raw
+
+# Local-only notes
+secrets/
+private/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*~
