@@ -14,8 +14,7 @@ Configs that land here have been read by hand and stripped of secrets. The raw b
 - Raw `config.xml` and `config-*.xml` backups. They contain password hashes, certificates, and shared secrets.
 - Private keys (`*.key`, `*.pem`, `*.pfx`, `*.p12`), `.env` files, API tokens, wireless passphrases, RADIUS secrets, and SNMP communities.
 - Password hashes, even if they look scrambled.
-- Public IP addresses, dynamic DNS names, and the WAN address leased by the home router.
-- The home LAN subnet, if I decide it does not need to be public. The lab prefixes in [docs/ip-plan.md](../docs/ip-plan.md) are fine to keep.
+- Public IP addresses, dynamic DNS names, the ISP WAN address, and the ISP gateway. The lab prefixes in [docs/ip-plan.md](../docs/ip-plan.md) are fine to keep.
 - Serial numbers, service tags, asset tags, and MAC addresses.
 - Usernames that are email addresses.
 

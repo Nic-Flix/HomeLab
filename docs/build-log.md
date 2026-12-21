@@ -4,6 +4,18 @@ Newest entry on top. I use two status words: **planned** (not started) and **in 
 
 Copy the template at the bottom for the next entry.
 
+## 2026-12-21 — Finalized the version 1 hardware list
+
+**Status:** in progress
+
+The version 1 build is now a 10-inch rack. The parts list is in [hardware.md](hardware.md). Nothing has been ordered.
+
+- Split the single host into two machines. OPNsense runs on an M720q with an I350-T4. Proxmox runs on an OptiPlex 7070 Micro.
+- Replaced the TL-SG108E with a Netgear GS308EP. Added a UniFi U6+ on PoE. The UniFi controller is an LXC on Proxmox.
+- The firewall takes the ISP handoff directly. A Starlink in bypass mode is one supported handoff. Remote access is Tailscale or Cloudflare Tunnel.
+- Kept the VLANs and the original infrastructure addresses: OPNsense `10.10.10.1`, Proxmox `10.10.10.2`, switch `10.10.10.3`. Added `10.10.10.4` for the access point and `10.10.10.5` for the controller.
+- What is still open: ordering, installation, and the firmware checks in the network design.
+
 ## 2026-12-16 — Adjusted the v1 target to mid-February 2027
 
 **Status:** in progress
