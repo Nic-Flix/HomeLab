@@ -1,70 +1,103 @@
 # Hardware
 
-**Status:** planned. **As of 2026-12-16.** I have not ordered any of this. The order is planned for late January, and installation is planned for early February.
+**Status:** planned. **As of 2026-12-21.** The version 1 list is decided. I have not ordered any of this.
 
 The topology these parts support is in the [README](../README.md). How they are cabled and addressed is in [network-design.md](network-design.md) and [ip-plan.md](ip-plan.md).
 
+Version 1 is an 8U 10-inch rack. A dedicated OPNsense firewall takes the ISP handoff. A separate Proxmox host runs the VMs. A managed PoE+ switch and a Wi-Fi 6 access point carry the VLANs.
+
 ## How to read the prices
 
-Every dollar figure on this page is an **estimate** for budgeting: a December 2026 US used-market range, before tax and shipping. When I buy a part, I will replace that row with what I paid and leave out order numbers, seller account names, serial numbers, and service tags.
-
-RAM and SSD show a low end of $0 because a lucky listing already includes them.
+Every dollar figure on this page is an **estimate** for budgeting: a December 2026 US asking price, before tax and shipping. When I buy a part, I will replace that row with what I paid and leave out order numbers, seller account names, serial numbers, and service tags.
 
 ## Bill of materials
 
 | Item | Planned spec | Qty | Estimate (USD) | Status |
 | --- | --- | --- | --- | --- |
-| Lab host | Used ThinkCentre M720q or M920q Tiny, brought to 32 GB RAM, with an SSD of at least 500 GB | 1 | 140–280 | Planned |
-| Extra RAM, only if the listing is short of 32 GB | DDR4 SODIMM matched to that chassis | 1 kit | 0–80 | Planned |
-| SSD, only if the listing has no suitable drive | 500 GB–1 TB, NVMe or SATA, whichever bay the chassis has | 1 | 0–70 | Planned |
-| Quad-port NIC | Used Intel I350-T4 with a low-profile bracket | 1 | 25–60 | Planned |
-| PCIe riser | Riser that fits the exact Tiny and a low-profile x4 card | 1 | 10–30 | Planned |
-| Switch | TP-Link TL-SG108E (the managed Easy Smart model) | 1 | 25–40 | Planned |
-| Patch cables | Short Cat6 for WAN, the trunk, and a few access ports | 1 pack | 10–20 | Planned |
-| USB install drives | Two small sticks, one for Proxmox and one for OPNsense | 2 | 10–20 | Planned |
+| OPNsense host | Lenovo ThinkCentre M720q Tiny, Core i5-8400T, 8 GB DDR4, 256 GB SSD | 1 | 213 | Planned |
+| PCIe riser | Lenovo `01AJ940`, PCIe x16, for this M720q | 1 | 23 | Planned |
+| Quad-port NIC | Genuine Dell OEM `K9CR1`, Intel I350-T4, quad-port 1GbE | 1 | 75 | Planned |
+| Proxmox host | Dell OptiPlex 7070 Micro Renewed, Core i5-9500T, 32 GB DDR4, 1 TB NVMe | 1 | 400 | Planned |
+| Switch | Netgear GS308EP, 8-port Gigabit Easy Smart Managed, 62 W PoE+, 802.1Q, fanless, 6.2 in wide | 1 | 72 | Planned |
+| Access point | Ubiquiti UniFi U6+, dual-band Wi-Fi 6, 802.3af, 9 W max | 1 | 142 | Planned |
+| Rack | GeeekPi DeskPi RackMate T1, 8U, 10-inch | 1 | 120 | Planned |
+| Patch panel | GeeekPi 12-port, 0.5U, loaded Cat6 | 1 | 16 | Planned |
+| Surge protector | UL-listed Belkin 8-outlet, mounted outside the rack | 1 | 21 | Planned |
 
-Rough version 1 total:
+The firewall line is the M720q, the `01AJ940`, and the `K9CR1`. That group is about **$311**.
 
-- About **$220–450** if the Tiny already has 32 GB and an SSD.
-- About **$220–600** if I also buy RAM and a drive.
+Core subtotal: about **$1,082**, before tax and shipping.
 
-Add tax and shipping on top. The Cisco switch below is not part of this total.
+About **$40–55** more, as one band, for the rest of the rack:
+
+- 1–2 extra 10-inch shelves, about $16–23 each
+- A 10-pack of 0.5 ft Cat6 patch cables, about $8
+- A few right-angle Cat6 cables
+- Velcro ties
+
+The shelf and cable prices sit inside that $40–55. They are not added again on top of it.
+
+Two USB sticks for the OPNsense and Proxmox installers are not in the total.
+
+The Cisco switch below is not part of this total.
 
 ### Later, for CCNA practice
 
 | Item | Planned spec | Qty | Estimate (USD) | Status |
 | --- | --- | --- | --- | --- |
-| Lab switch | Used Cisco Catalyst 2960 or 2960-X | 1 | 40–130 | Planned, after 2027-02-14 |
+| Lab switch | Used Cisco Catalyst 2960 or 2960-X | 1 | 40–130 | Planned, after version 1 |
 
-I will buy a 2960-X if the price is close to a plain 2960. Either one is enough to start IOS practice. Version 1 does not need it, because inter-VLAN routing is on OPNsense and the 2960 family is Layer 2.
+I will buy a 2960-X if the price is close to a plain 2960. Either one is enough to start IOS practice. Version 1 does not need it, because inter-VLAN routing is on OPNsense and the 2960 family is Layer 2. It is not part of this 10-inch rack bill. When I add it, it gets a port on the GS308EP, and I will update the port plan.
 
 ## Why these parts
 
-**ThinkCentre Tiny.** I want one quiet, low-power box that can run Proxmox, an OPNsense VM, and a handful of test VMs. 32 GB is the memory target for that. The M720q and the M920q are both used Tinys with a PCIe slot on a riser. I will take whichever listing reaches 32 GB at a sensible price. I do not need a rack server for five VLANs and one firewall.
+**Two machines.** The M720q is the firewall and nothing else. The OptiPlex is the Proxmox host. Routing stays up if I reboot Proxmox. The VMs stay off the box that holds the WAN. 8 GB and a 256 GB SSD are enough for OPNsense. 32 GB and 1 TB NVMe are the memory and disk for the VMs, including the UniFi controller.
 
-The tradeoff is that the lab network depends on this one host. If the host is off, the VLANs are down. The house network stays up, because the ISP router is a separate device. That tradeoff is acceptable for version 1.
+The tradeoff is that the network depends on the M720q. If the firewall is off, the VLANs are down. That is what replacing the home router means. I accept it for version 1.
 
-**Intel I350-T4.** I want four Intel gigabit ports on a card Proxmox and FreeBSD both know (`igb` if a port is ever passed through; virtio while the card stays on the host). One port is the WAN to the home router. One port is the trunk to the switch. Two ports stay spare. The Tiny's single onboard port would have to carry both jobs, and I want the WAN and the trunk on separate NICs.
+**M720q, `01AJ940`, and I350-T4.** I want four Intel gigabit ports on a card OPNsense already supports. On FreeBSD that driver is `igb`. One port is the WAN, facing the ISP handoff. One port is the 802.1Q trunk to the switch. Two ports stay spare. The Tiny's onboard port stays unplugged as a recovery port.
 
-**PCIe riser.** The Tiny does not take a full-height card directly. The riser has to match the exact chassis, and the I350-T4 needs a low-profile bracket. An M720q riser does not always fit an M920q, so I will match the riser to the unit I actually buy.
+The `01AJ940` is the Lenovo riser that fits this M720q and brings a card out to the rear. The I350-T4 ships with a standard bracket. I will unscrew that bracket and mount the card to the M720q's rear 4-port baffle.
 
-**TL-SG108E.** I want a fanless eight-port switch with 802.1Q, at a price that fits a first lab. One port is the trunk. The other seven are access ports for MGMT recovery, my devices, IoT, the lab, and a guest. It is an Easy Smart switch, so between 2027-02-07 and 2027-02-14 I will confirm the VLAN screens on the real firmware and its own feature set.
+I want a genuine Dell OEM `K9CR1`, an Intel I350-T4 pulled from Dell equipment, because FreeBSD and OPNsense already have a stable `igb` driver for that card. I am leaving white-label firewall appliances and consumer USB NICs off this build.
 
-**Home router, already in the house.** The lab WAN plugs into it. A second NAT means a bad lab change does not take the house offline. Version 1 has no service that needs an inbound port forward, so the extra NAT is a feature at this stage.
+**OptiPlex 7070 Micro.** One quiet host for Proxmox, a handful of test VMs, and a UniFi Network controller LXC. The onboard NIC is an Intel I219-LM. That chip uses `e1000e`, and on Proxmox it has a known hang when hardware offloads stay on. At install I will turn them off and make that survive a reboot:
 
-**Catalyst 2960 or 2960-X, later.** CCNA practice needs real IOS. I will add one after version 1 and give it a port on the TL-SG108E, then update the port plan. It is not on the critical path for 14 February 2027.
+```sh
+ethtool -K <nic> tso off gso off gro off
+```
+
+The planned persistent place is a `post-up` on the physical interface in `/etc/network/interfaces`, using `/usr/sbin/ethtool`, so a reboot does not turn the offloads back on. I will install the `ethtool` package if the host does not already have it. I will record the real interface name in the IP plan after install.
+
+**GS308EP.** I want a fanless eight-port switch with 802.1Q, PoE+, and a local web UI, narrow enough for this rack. The GS308EP is 6.2 inches wide and has a 62 W PoE+ budget. One port is the trunk from OPNsense. One port is the trunk to Proxmox. One PoE port feeds the U6+. The other ports are access ports. It is an Easy Smart switch, so during configuration I will confirm the VLAN screens on the real firmware.
+
+I had a TP-Link TL-SG108E written down on the earlier list. I replaced that switch, and the access point is a Ubiquiti U6+. I want the firmware stability and the supply-chain record of Netgear for the switch and Ubiquiti for the access point.
+
+**U6+.** Dual-band Wi-Fi 6, 802.3af, 9 W maximum, powered by the GS308EP. SSIDs map to VLANs: trusted on 20, IoT on 30, guest on 50. The UniFi Network controller is an LXC on the Proxmox host, on VLAN 10. I am not using a cloud UniFi account. The AP's management address is on VLAN 10, next to the controller, so adoption stays on that subnet.
+
+**RackMate T1.** I kept the 8U rack. A 4U rack would stack the two mini PCs with no room to breathe. The extra height is airflow between them, a place for the power bricks, and about 2–3U left for a later second Proxmox node or a NAS. The GS308EP is a desktop switch, so it sits on a shelf. The patch panel is 0.5U. The mini PCs are about 7.0–7.2 inches deep, so the rear ports need right-angle Cat6 cables to clear the rack.
+
+**Belkin surge protector.** I chose a UL-listed 8-outlet surge protector and I will mount it outside the rack, behind it. I am leaving unlisted 10-inch rack PDUs out of this build. Mounting the strip outside frees 1U and leaves outlets for the ISP handoff equipment.
+
+**ISP handoff.** The firewall WAN port takes the ISP Ethernet handoff directly. A Starlink in bypass mode is one such handoff. That path does not use a cable modem. When the handoff is Starlink, OPNsense gets a static route to `192.168.100.1` so the dish telemetry page still opens. Residential CGNAT is expected. Remote access is Tailscale, and Cloudflare Tunnel is the alternative. Version 1 has no inbound port forward.
+
+**Catalyst 2960 or 2960-X, later.** CCNA practice needs real IOS. I will add one after version 1. It is not on the critical path for the version 1 target.
 
 ## Checks before I pay
 
-- The listing is an M720q or an M920q, and the riser is the one for that model.
-- The CPU supports virtualization.
-- I know how much RAM is already installed, and whether I need a 32 GB kit (two SODIMM slots).
-- The I350-T4 includes a low-profile bracket and has a credible chance of fitting the Tiny chassis.
-- The switch is the managed TL-SG108E with 802.1Q, not the unmanaged TL-SG108.
+- The firewall listing is an M720q Tiny, and the riser is the `01AJ940` for that chassis.
+- The NIC is a Dell OEM `K9CR1` (Intel I350-T4). The standard bracket comes off for the rear 4-port baffle.
+- The Proxmox listing is an OptiPlex 7070 Micro with 32 GB and a 1 TB NVMe, and the CPU supports virtualization.
+- The switch is the managed PoE+ GS308EP with 802.1Q, and it is the 6.2-inch model.
+- The access point is a U6+ (802.3af, 9 W max), inside the switch's 62 W PoE budget.
+- The surge protector is UL-listed.
+- The rack is the 8U 10-inch RackMate T1.
 
 ## Out of scope for version 1
 
-- A separate physical router. OPNsense on this host is the lab router.
-- 10 GbE, a rack, a UPS, and a wireless access point. Version 1 is wired.
-- The Catalyst switch, until after the 14 February 2027 target.
-- A SIEM appliance. Phase 2 is a VM, and I have not chosen between Wazuh and Splunk.
+- A second NAT behind a separate home router. This firewall is the edge.
+- 10 GbE, a UPS, and a 19-inch rack.
+- The Catalyst switch, until after version 1.
+- A second Proxmox node or a NAS. The rack has the room. They are not on this bill.
+- A cloud UniFi account. The controller is a local LXC.
+- A SIEM appliance. Phase 2 is a VM on the Proxmox host, and I have not chosen between Wazuh and Splunk.
