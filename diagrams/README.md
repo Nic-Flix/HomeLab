@@ -4,7 +4,7 @@
 
 When I export a topology, it goes in this folder as SVG or PNG.
 
-- Name files with the date and the subject, for example `2027-02-14-v1-topology.svg`.
+- Name files with the date and the subject, for example `2026-12-31-v1-topology.svg`.
 - Update the README link if an export becomes the picture I want people to see. Until then, the Mermaid diagram stays the source.
 - Crop or redact before committing. An export should not show a public IP, the ISP WAN address, a serial number, a service tag, a MAC address, a password, or an account name.
 
