@@ -4,14 +4,29 @@ Newest entry on top. I use two status words: **planned** (not started) and **in 
 
 Copy the template at the bottom for the next entry.
 
+## 2027-01-01 — Revised the hardware, backups, and roadmap
+
+**Status:** in progress
+
+Revised the design to match the current plan. Nothing has been ordered, and nothing is installed.
+
+- Kept the DeskPi RackMate T1 Plus 8U for its 260 mm depth. Replaced the two earlier shelves with Etsy faceplates for the switch and both mini PCs and one DeskPi DP-0033 SBC shelf. Changed the patch panel to the DeskPi DP-0034 pass-through panel. Recorded the [rack layout](rack-layout.md) and the cable list.
+- Backups now use two 2 TB USB hard drives: drive A nightly, drive B monthly and offline. Retention is 7 daily and 4 weekly backups. See [backups.md](backups.md).
+- Added a Homepage dashboard after version 1, shown on a 2U display by a Raspberry Pi 5. Assigned `10.10.10.6` to the dashboard and `10.10.10.7` to the Raspberry Pi.
+- Set the roadmap order: version 1, dashboard, CCNA 200-301 v2.0, Wazuh, and finally a Minecraft server on VLAN 60 (GAMES), shared through playit.gg with Crafty Controller private over Tailscale.
+- Listed the Cisco Catalyst 2960-CX, Cisco Modeling Labs Free, and Ansible as ideas only.
+- What is still open: the checks in [hardware.md](hardware.md), ordering, installation, and the firmware checks in the network design.
+
 ## 2026-12-31 — Revised the version 1 hardware and setup
 
 **Status:** in progress
 
+This entry is historical and is superseded by the newer entry above.
+
 The version 1 list is revised. The parts list is in [hardware.md](hardware.md). Nothing has been ordered. Prices on that page were checked on 2026-12-31 and need a recheck before ordering.
 
 - Moved the rack from the RackMate T1 to the RackMate T1 Plus. The T1's 200 mm depth was too tight for mini PCs about 178–183 mm deep plus cables. The T1 Plus has 260 mm usable depth and 212 mm internal width. Two T1 Plus 1U shelves are on the bill.
-- Added an APC Back-UPS BE600M1 for the firewall, the Proxmox host, and the switch, and a SanDisk 1 TB portable SSD for backups. Version 1 backups are scheduled Proxmox `vzdump` to that SSD, plus OPNsense configuration exports.
+- Planned scheduled Proxmox `vzdump` backups to external storage, plus OPNsense configuration exports. The backup hardware was replaced in the next entry.
 - Kept the NETGEAR GS308EP. A Cisco 2960CX and a UniFi Lite 8 PoE were evaluated. Cisco CLI practice comes from Cisco Modeling Labs Free and Packet Tracer.
 - The M720q boots from M.2 NVMe, because the PCIe card occupies the 2.5-inch bay. The onboard Intel NIC stays available as a spare. One OPNsense port stays untagged on a rescue subnet.
 - UniFi OS Server runs in a Proxmox VM, not an LXC. The AP switch port uses VLAN 10 untagged, with Wi-Fi VLANs 20, 30, and 50 tagged.

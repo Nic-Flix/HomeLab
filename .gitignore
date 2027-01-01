@@ -38,6 +38,10 @@ config.xml
 *.img
 *.raw
 
+# Dashboard service configuration
+services.yaml
+services.yml
+
 # Local-only notes
 secrets/
 private/
